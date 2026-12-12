@@ -5,7 +5,7 @@ const config = require('./utils/config')
 const middleware = require('./utils/middleware')
 const usersRouter = require('./controllers/users')
 const loginRouter = require('./controllers/login')
-const boardsRouter = require('./controllers/board')
+const boardsRouter = require('./controllers/boards')
 const cardsRouter = require('./controllers/cards')
 
 mongoose.set('strictQuery', false)
