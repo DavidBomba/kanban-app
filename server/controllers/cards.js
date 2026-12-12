@@ -2,7 +2,7 @@ const cardsRouter = require('express').Router()
 const Column = require('../models/column')
 const Card = require('../models/card')
 const { findAccessibleBoard } = require('../utils/boardAccess')
-const { request } = require('../app')
+
 
 cardsRouter.post('/', async (request, response) => {
     const { title, columnId } = request.body

@@ -3,7 +3,6 @@ const Board = require('../models/board')
 const Column = require('../models/column')
 const Card = require('../models/card')
 const { findAccessibleBoard } = require('../utils/boardAccess')
-const { request } = require('../app')
 
 boardsRouter.get('/', async (request, response) => {
     const boards = await Board.find({
