@@ -1,0 +1,68 @@
+@baseUrl = http://localhost:3001/api
+
+### 1. Register new user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "Test User",
+  "email": "test@example.com",
+  "password": "secret123"
+}
+
+### 2. Login
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "secret123"
+}
+
+### 3. Create board
+# @name createBoard
+POST {{baseUrl}}/boards
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "My first board"
+}
+
+### 4. List boards
+GET {{baseUrl}}/boards
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 5. See created board
+# @name getBoard
+GET {{baseUrl}}/boards/{{createBoard.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 6. Create cards in first column
+# @name createCard
+POST {{baseUrl}}/cards
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "My first card",
+  "columnId": "{{getBoard.response.body.$.columns[0].id}}"
+}
+
+### 7. Move card to second column
+PATCH {{baseUrl}}/cards/{{createCard.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "columnId": "{{getBoard.response.body.$.columns[1].id}}"
+}
+
+### 8. Delete created card
+DELETE {{baseUrl}}/cards/{{createCard.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 9. Delete created board
+DELETE {{baseUrl}}/boards/{{createBoard.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
