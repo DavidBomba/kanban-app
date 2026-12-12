@@ -3,7 +3,7 @@ const config = require('./config')
 const User = require('../models/user')
 
 const userExtractor = async (request, response, next) => {
-    const authorization = request.get('authorizarion')
+    const authorization = request.get('authorization')
     if(!authorization || !authorization.startsWith('Bearer ')) {
         return response.status(401).json({ error: 'token missing' })
     }
