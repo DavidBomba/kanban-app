@@ -3,6 +3,7 @@ const mongoose = require('mongoose')
 const cors = require('cors')
 const config = require('./utils/config')
 const middleware = require('./utils/middleware')
+const usersRouter = require('./controllers/users')
 
 mongoose.set('strictQuery', false)
 
@@ -14,6 +15,8 @@ const app = express()
 
 app.use(cors({ origin: config.CLIENT_URL }))
 app.use(express.json())
+
+app.use('/api/users', usersRouter)
 
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)
