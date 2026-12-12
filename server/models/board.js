@@ -7,12 +7,12 @@ const boardSchema = new mongoose.Schema({
         trim: true
     },
     owner: {
-        type: moongose.Schema.Types.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         required: true
     },
     members: [{
-        type: moongose.Schema.Types.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
     }]
 },
@@ -27,4 +27,4 @@ boardSchema.set('toJSON', {
     }
 })
 
-module.exports = moongose.model('Board', boardSchema)
+module.exports = mongoose.model('Board', boardSchema)
