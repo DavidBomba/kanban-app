@@ -6,6 +6,7 @@ const middleware = require('./utils/middleware')
 const usersRouter = require('./controllers/users')
 const loginRouter = require('./controllers/login')
 const boardsRouter = require('./controllers/board')
+const cardsRouter = require('./controllers/cards')
 
 mongoose.set('strictQuery', false)
 
@@ -21,6 +22,7 @@ app.use(express.json())
 app.use('/api/users', usersRouter)
 app.use('/api/login', loginRouter)
 app.use('/api/boards', middleware.userExtractor, boardsRouter)
+app.use('/api/cards', middleware.userExtractor, cardsRouter)
 
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)
