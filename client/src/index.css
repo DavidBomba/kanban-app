@@ -116,10 +116,6 @@ select {
     flex-shrink: 0;
 }
 
-.column h3 {
-    margin: 0 0 12px;
-}
-
 .add-card {
     display: flex;
     gap: 8px;
@@ -143,4 +139,68 @@ select {
 
 .card p {
     margin: 0;
+}
+
+.column-header {
+    margin-bottom: 12px;
+}
+
+.column-header h3 {
+    margin: 0;
+}
+
+.column-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.column-title div {
+    display: flex;
+    gap: 6px;
+}
+
+.column-header form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.column-header form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.column-form {
+    display: grid;
+    gap: 8px;
+    width: 270px;
+    flex-shrink: 0;
+    padding: 16px;
+    border: 2px dashed #9fb3d1;
+    border-radius: 10px;
+}
+
+.card textarea {
+    padding: 8px 10px;
+    border: 1px solid #9fb3d1;
+    border-radius: 6px;
+    font: inherit;
+    resize: vertical;
+}
+
+.card-description {
+    color: #4a5a78;
+    white-space: pre-wrap;
+}
+
+.card-due {
+    font-size: 0.85em;
+    color: #4a5a78;
+}
+
+.card-actions {
+    display: flex;
+    gap: 6px
 }
