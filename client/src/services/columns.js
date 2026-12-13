@@ -8,4 +8,12 @@ const create = async (newColumn, token) => {
     return response.data
 }
 
-export default { create }
+const update = async (id, changes, token) => {
+    const response = await axios.patch(`${baseUrl}/${id}`, changes, authConfig(token))
+    return response.data
+}
+
+const remove = async (id, token) => {
+    await axios.delete(`${baseUrl}/${id}`, authConfig(token))
+}
+export default { create, update, remove }

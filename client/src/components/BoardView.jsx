@@ -61,6 +61,28 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
         }
     }
 
+    const renameColumn = async (columnId, title) => {
+        try {
+            const updated = await columnService.update(columnId, { title }, user.token)
+            setColumns(columns.map(column => (
+                column.id === columnId 
+                ? updated
+                : column)))
+        } catch (error) {
+            onError(error)
+        }
+    }
+
+    const deleteColumn = async (columnId) => {
+        try {
+            await columnService.remove(columnId, user.token)
+            setColumns(columns.filter(column => column.id !== columnId))
+            setCards(cards.filter(card => card.column !== columnId))
+        } catch (error) {
+            onError(error)
+        }
+    }
+
     if (board === null) {
         return (
             <div>
@@ -88,6 +110,8 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
                         onAddCard={addCard}
                         onMoveCard={moveCard}
                         onDeleteCard={deleteCard}
+                        onRenameColumn={renameColumn}
+                        onDeleteColumn={deleteColumn}
                     />
                 ))}
                 <ColumnForm onAddColumn={addColumn} />
