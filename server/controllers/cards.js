@@ -2,7 +2,7 @@ const cardsRouter = require('express').Router()
 const Column = require('../models/column')
 const Card = require('../models/card')
 const { findAccessibleBoard } = require('../utils/boardAccess')
-
+const { nextPosition } = require('../utils/position')
 
 cardsRouter.post('/', async (request, response) => {
     const { title, columnId } = request.body
@@ -12,7 +12,7 @@ cardsRouter.post('/', async (request, response) => {
         return response.status(404).json({ error: 'column not found' })
     }
 
-    const position = await Card.countDocuments({ column: column.id })
+    const position = await nextPosition(Card, { column: column.id })
     const card = new Card({ title, column: column.id, board: column.board, position})
     const savedCard = await card.save()
 
@@ -37,7 +37,7 @@ cardsRouter.patch('/:id', async (request, response) => {
             return response.status(400).json({ error: 'invalid column' })
         }
         card.column = newColumn.id
-        card.position = await Card.countDocuments({ column: newColumn.id})
+        card.position = await nextPosition(Card, { column: newColumn.id})
     }
 
     const updatedCard = await card.save()
