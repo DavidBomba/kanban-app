@@ -2,6 +2,7 @@ import { useState } from "react"
 import Notification from "./components/Notification"
 import LoginForm from "./components/LoginForm"
 import BoardList from "./components/BoardList"
+import BoardView from "./components/BoardView"
 
 const STORAGE_KEY = 'kanbanUser'
 
@@ -63,12 +64,12 @@ const App = () => {
                 <BoardList user={user} onSelect={setSelectedBoardId} onError={handleError} />
             )}
             {user !== null && selectedBoardId !== null && (
-                <div>
-                    <button type="button" onClick={() => setSelectedBoardId(null)}>
-                        Back to boards
-                    </button>
-                    <p>Board {selectedBoardId}</p>
-                </div>
+                <BoardView 
+                    boardId={selectedBoardId}
+                    user={user}
+                    onBack={() => setSelectedBoardId(null)}
+                    onError={handleError}
+                />
             )}
         </div>
     )
