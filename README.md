@@ -12,9 +12,30 @@ Fullstack Kanban task manager built with React, Express and MongoDB.
 
 ## Planned features
 
-- [ ] User registration and login
-- [ ] Create and delete boards
-- [ ] Columns and cards
-- [ ] Move cards between columns
+- [x] User registration and login
+- [x] Create and delete boards
+- [x] Default columns and cards
+- [x] Move cards between columns
+- [ ] Custom columns
 - [ ] Drag and drop
 - [ ] Share boards with other users
+
+## Getting started
+
+You need Node.js and a MongoDB Atlas cluster.
+
+### Backend
+
+    cd server
+    npm install
+    cp .env.example .env   # then fill in the values
+    npm run dev
+
+### Frontend
+
+    cd client
+    npm install
+    cp .env.example .env
+    npm run dev
+
+The API runs on http://localhost:3001 and the app on http://localhost:5173.
