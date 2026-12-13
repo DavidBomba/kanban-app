@@ -1,26 +1,26 @@
 @baseUrl = http://localhost:3001/api
 
-### 1. Register new user
+### Register new user
 POST {{baseUrl}}/users
 Content-Type: application/json
 
 {
   "username": "Test User",
-  "email": "test@example.com",
+  "email": "test3@example.com",
   "password": "secret123"
 }
 
-### 2. Login
+### Login
 # @name login
 POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-  "email": "test@example.com",
+  "email": "test3@example.com",
   "password": "secret123"
 }
 
-### 3. Create board
+### Create board
 # @name createBoard
 POST {{baseUrl}}/boards
 Content-Type: application/json
@@ -30,16 +30,16 @@ Authorization: Bearer {{login.response.body.$.token}}
   "title": "My first board"
 }
 
-### 4. List boards
+### List boards
 GET {{baseUrl}}/boards
 Authorization: Bearer {{login.response.body.$.token}}
 
-### 5. See created board
+### See created board
 # @name getBoard
 GET {{baseUrl}}/boards/{{createBoard.response.body.$.id}}
 Authorization: Bearer {{login.response.body.$.token}}
 
-### 6. Create cards in first column
+### Create cards in first column
 # @name createCard
 POST {{baseUrl}}/cards
 Content-Type: application/json
@@ -50,7 +50,7 @@ Authorization: Bearer {{login.response.body.$.token}}
   "columnId": "{{getBoard.response.body.$.columns[0].id}}"
 }
 
-### 7. Move card to second column
+### Move card to second column
 PATCH {{baseUrl}}/cards/{{createCard.response.body.$.id}}
 Content-Type: application/json
 Authorization: Bearer {{login.response.body.$.token}}
@@ -59,10 +59,45 @@ Authorization: Bearer {{login.response.body.$.token}}
   "columnId": "{{getBoard.response.body.$.columns[1].id}}"
 }
 
-### 8. Delete created card
+### Edit card details
+PATCH {{baseUrl}}/cards/{{createCard.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "New title",
+  "description": "A description",
+  "dueDate": "2026-12-31"
+}
+
+### Delete created card
 DELETE {{baseUrl}}/cards/{{createCard.response.body.$.id}}
 Authorization: Bearer {{login.response.body.$.token}}
 
-### 9. Delete created board
+### Create column
+# @name createColumn
+POST {{baseUrl}}/columns
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "Pending review",
+  "boardId": "{{createBoard.response.body.$.id}}"
+}
+
+### Rename column
+PATCH {{baseUrl}}/columns/{{createColumn.response.body.$.id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "Review"
+}
+
+### Delete column
+DELETE {{baseUrl}}/columns/{{createColumn.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Delete created board
 DELETE {{baseUrl}}/boards/{{createBoard.response.body.$.id}}
 Authorization: Bearer {{login.response.body.$.token}}
