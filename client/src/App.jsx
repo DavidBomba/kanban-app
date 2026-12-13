@@ -1,6 +1,7 @@
 import { useState } from "react"
 import Notification from "./components/Notification"
 import LoginForm from "./components/LoginForm"
+import BoardList from "./components/BoardList"
 
 const STORAGE_KEY = 'kanbanUser'
 
@@ -16,6 +17,7 @@ const loadStoredUser = () => {
 
 const App = () => {
     const [user, setUser] = useState(loadStoredUser)
+    const [selectedBoardId, setSelectedBoardId] = useState(null)
     const [message, setMessage] = useState(null)
 
     const showMessage = (text) => {
@@ -26,6 +28,7 @@ const App = () => {
     const handleLogout = () => {
         window.localStorage.removeItem(STORAGE_KEY)
         setUser(null)
+        setSelectedBoardId(null)
     }
 
     const handleLogin = (loggedUser) => {
@@ -55,8 +58,18 @@ const App = () => {
                 )}
             </header>
             <Notification message={message} />
-            {user === null && <LoginForm onLogin={handleLogin} onError={handleError}/>}
-            {user !== null && <p>Logged in</p>}
+            {user === null && <LoginForm onLogin={handleLogin} onError={handleError} />}
+            {user !== null && selectedBoardId === null && (
+                <BoardList user={user} onSelect={setSelectedBoardId} onError={handleError} />
+            )}
+            {user !== null && selectedBoardId !== null && (
+                <div>
+                    <button type="button" onClick={() => setSelectedBoardId(null)}>
+                        Back to boards
+                    </button>
+                    <p>Board {selectedBoardId}</p>
+                </div>
+            )}
         </div>
     )
 }
