@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import boardService from '../services/boards'
 import Column from './Column'
+import cardService from '../services/cards'
 
 const BoardView = ({ boardId, user, onBack, onError }) => {
     const [board, setBoard] = useState(null)
@@ -21,6 +22,15 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
         loadBoard()
         //eslint-disable-next-line react-hooks/exhaustive-deps
     }, [boardId, user.token])
+
+    const addCard = async (columnId, title) => {
+        try {
+            const card = await cardService.create({ title, columnId }, user.token)
+            setCards(cards.concat(card))
+        } catch (error) {
+            onError(error)
+        }
+    }
 
     if (board === null) {
         return (
@@ -45,6 +55,7 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
                         key={column.id}
                         column={column}
                         cards={cards.filter(card => card.column === column.id)}
+                        onAddCard={addCard}
                     />
                 ))}
             </div>
