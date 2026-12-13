@@ -14,9 +14,9 @@ Fullstack Kanban task manager built with React, Express and MongoDB.
 
 - [x] User registration and login
 - [x] Create and delete boards
-- [x] Default columns and cards
-- [x] Move cards between columns
-- [ ] Custom columns
+- [x] Create, rename and delete columns
+- [x] Create, move and delete cards
+- [x] Edit card title, description and due date
 - [ ] Drag and drop
 - [ ] Share boards with other users
 
