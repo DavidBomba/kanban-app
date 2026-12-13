@@ -1,41 +1,75 @@
 # Kanban App
 
-Fullstack Kanban task manager built with React, Express and MongoDB.
+A fullstack task management application inspired by Trello, built with React, Node.js, Express and MongoDB.
 
+**[Live Demo](https://kanban-app-frontend.onrender.com)**
 
-## Tech stack
+## Features
 
-- **Frontend:** React (Vite), Axios
-- **Backend:** Node.js, Express, Mongoose
-- **Database:** MongoDB Atlas
-- **Auth:** JWT, bcrypt
+- User registration and login with JWT authentication.
+- Create and delete boards.
+- Create, rename and delete columns.
+- Create, edit and delete task cards.
+- Move cards between columns.
+- Add descriptions and due dates to cards.
 
-## Planned features
+## Tech Stack
 
-- [x] User registration and login
-- [x] Create and delete boards
-- [x] Create, rename and delete columns
-- [x] Create, move and delete cards
-- [x] Edit card title, description and due date
-- [ ] Drag and drop
-- [ ] Share boards with other users
+| Area | Technologies |
+|---|---|
+| Frontend | React, Vite, Axios |
+| Backend | Node.js, Express |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcrypt |
 
-## Getting started
+## Project Structure
 
-You need Node.js and a MongoDB Atlas cluster.
+```text
+kanban-app/
+├── client/     # React frontend
+└── server/     # Express REST API
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- MongoDB Atlas account
 
 ### Backend
 
-    cd server
-    npm install
-    cp .env.example .env   # then fill in the values
-    npm run dev
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file using `.env.example` and configure the required environment variables.
+
+Start the development server:
+
+```bash
+npm run dev
+```
 
 ### Frontend
 
-    cd client
-    npm install
-    cp .env.example .env
-    npm run dev
+```bash
+cd client
+npm install
+```
 
-The API runs on http://localhost:3001 and the app on http://localhost:5173.
+Create a `.env` file using `.env.example` and configure the API URL.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The frontend runs on `http://localhost:5173` and the backend on `http://localhost:3001`.
+
+## Future Improvements
+
+- Drag and drop functionality.
+- Board sharing and collaboration between users.
