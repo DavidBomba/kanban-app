@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Card from './Card'
 
-const Column = ({ column, cards, onAddCard }) => {
+const Column = ({ column, columns, cards, onAddCard, onMoveCard, onDeleteCard }) => {
     const [title, setTitle] = useState('')
     const sortedCards = [...cards].sort((a,b) => a.position - b.position)
 
@@ -18,7 +18,13 @@ const Column = ({ column, cards, onAddCard }) => {
         <div className="column">
             <h3>{column.title}</h3>
             {sortedCards.map(card => (
-                <Card key={card.id} card={card} />
+                <Card 
+                    key={card.id}
+                    card={card}
+                    columns={columns}
+                    onMove={onMoveCard}
+                    onDelete={onDeleteCard}
+                />
             ))}
             <form onSubmit={handleSubmit}>
                 <input 

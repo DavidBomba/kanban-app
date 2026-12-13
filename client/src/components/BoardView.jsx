@@ -32,6 +32,24 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
         }
     }
 
+    const moveCard = async (cardId, columnId) => {
+        try {
+            const updated = await cardService.update(cardId, { columnId }, user.token)
+            setCards(cards.map(card => (card.id === cardId ? updated : card)))
+        } catch (error) {
+            onError(error)
+        }
+    }
+
+    const deleteCard = async (cardId) => {
+        try {
+            await cardService.remove(cardId, user.token)
+            setCards(cards.filter(card => card.id !== cardId))
+        } catch (error) {
+            onError(error)
+        }
+    }
+
     if (board === null) {
         return (
             <div>
@@ -54,8 +72,11 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
                     <Column 
                         key={column.id}
                         column={column}
+                        columns={columns}
                         cards={cards.filter(card => card.column === column.id)}
                         onAddCard={addCard}
+                        onMoveCard={moveCard}
+                        onDeleteCard={deleteCard}
                     />
                 ))}
             </div>
