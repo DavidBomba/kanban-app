@@ -1,7 +1,9 @@
-import { useState } from 'react'
-
-function App() {
-
+const App = () => {
+    return (
+        <div>
+            <h1>Kanban</h1>
+        </div>
+    )
 }
 
 export default App
