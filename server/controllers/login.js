@@ -23,7 +23,7 @@ loginRouter.post('/', async (request, response) => {
     const userForToken = { email: user.email, id: user.id }
     const token = jwt.sign(userForToken, config.SECRET, { expiresIn: 60 * 60 * 24 * 7})
 
-    response.status(200).send({ token, name: user.name, email: user.email })
+    response.status(200).send({ token, username: user.username, email: user.email })
 })
 
 module.exports = loginRouter
