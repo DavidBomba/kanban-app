@@ -2,6 +2,8 @@ import { useState, useEffect } from "react"
 import boardService from '../services/boards'
 import Column from './Column'
 import cardService from '../services/cards'
+import columnService from '../services/columns'
+import ColumnForm from "./ColumnForm"
 
 const BoardView = ({ boardId, user, onBack, onError }) => {
     const [board, setBoard] = useState(null)
@@ -50,6 +52,15 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
         }
     }
 
+    const addColumn = async (title) => {
+        try {
+            const column = await columnService.create({title, boardId: board.id}, user.token)
+            setColumns(columns.concat(column))
+        } catch (error) {
+            onError(error)
+        }
+    }
+
     if (board === null) {
         return (
             <div>
@@ -79,6 +90,7 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
                         onDeleteCard={deleteCard}
                     />
                 ))}
+                <ColumnForm onAddColumn={addColumn} />
             </div>
         </div>
     )
