@@ -120,13 +120,13 @@ select {
     margin: 0 0 12px;
 }
 
-.column form {
+.add-card {
     display: flex;
     gap: 8px;
     margin-top: 12px;
 }
 
-.column form input {
+.add-card input {
     flex: 1;
     min-width: 0;
 }

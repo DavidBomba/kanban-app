@@ -34,14 +34,16 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
         }
     }
 
-    const moveCard = async (cardId, columnId) => {
+    const updateCard = async (cardId, changes) => {
         try {
-            const updated = await cardService.update(cardId, { columnId }, user.token)
+            const updated = await cardService.update(cardId, changes, user.token)
             setCards(cards.map(card => (card.id === cardId ? updated : card)))
         } catch (error) {
             onError(error)
         }
     }
+
+    const moveCard = (cardId, columnId) => updateCard(cardId, {columnId})
 
     const deleteCard = async (cardId) => {
         try {
@@ -112,6 +114,7 @@ const BoardView = ({ boardId, user, onBack, onError }) => {
                         onDeleteCard={deleteCard}
                         onRenameColumn={renameColumn}
                         onDeleteColumn={deleteColumn}
+                        onUpdateCard={updateCard}
                     />
                 ))}
                 <ColumnForm onAddColumn={addColumn} />

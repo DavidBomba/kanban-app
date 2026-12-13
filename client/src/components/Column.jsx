@@ -9,7 +9,8 @@ const Column = ({
     onMoveCard, 
     onDeleteCard,
     onRenameColumn,
-    onDeleteColumn
+    onDeleteColumn,
+    onUpdateCard
 }) => {
     const [cardTitle, setCardTitle] = useState('')
     const [isEditing, setIsEditing] = useState(false)
@@ -77,6 +78,7 @@ const Column = ({
                     columns={columns}
                     onMove={onMoveCard}
                     onDelete={onDeleteCard}
+                    onUpdate={onUpdateCard}
                 />
             ))}
             <form className="add-card" onSubmit={handleAddCard}>
