@@ -21,8 +21,8 @@ const App = () => {
     const [selectedBoardId, setSelectedBoardId] = useState(null)
     const [message, setMessage] = useState(null)
 
-    const showMessage = (text) => {
-        setMessage(text)
+    const showMessage = (text, type= 'error') => {
+        setMessage({text, type})
         setTimeout(() => setMessage(null), 5000)
     }
 

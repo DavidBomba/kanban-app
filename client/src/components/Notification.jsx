@@ -3,7 +3,11 @@ const Notification = ({ message }) => {
         return null
     }
 
-    return <div className="notification">{message}</div>
+    return (
+    <div className={`notification ${message.type}`}>
+        {message.text}
+    </div>
+    )
 }
 
 export default Notification

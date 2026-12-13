@@ -65,6 +65,18 @@ select {
     margin: 12px 0;
 }
 
+.notification.error {
+    background: #fbe4e4;
+    border-color: #e3a6a6;
+    color: #7a2323;
+}
+
+.notification.success {
+    background: #def3e4;
+    border-color: #9fd3ae;
+    color: #1d5c34;
+}
+
 .login-form {
     display: grid;
     gap: 12px;
